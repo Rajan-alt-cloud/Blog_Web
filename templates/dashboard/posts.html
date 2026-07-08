@@ -26,7 +26,12 @@
     {% for post in posts %}
     <tr>
       <td>{{ post.id }}</td>
-      <td>{{ post.title }}</td>
+      <td>
+        <div class="d-flex align-items-center gap-2">
+          <img src="{{ post.display_image_url }}" alt="{{ post.title }}" style="width: 72px; height: 48px; object-fit: cover; border-radius: 6px;">
+          <span>{{ post.title }}</span>
+        </div>
+      </td>
       <td>{{ post.author }}</td>
       <td>{{ post.category }}</td>
       <td>{{ post.get_status_display }}</td>

@@ -17,9 +17,7 @@
                     <a class="badge bg-warning text-decoration-none text-light" href="{% url 'category_blogs' single_blog.category.id %}">{{ single_blog.category.category_name }}</a>
                 </header>
                 <!-- Preview image figure-->
-                {% if single_blog.featured_image %}
-                <figure class="mb-4"><img class="img-fluid rounded" src="{{ single_blog.featured_image.url }}" alt="{{ single_blog.title }}" /></figure>
-                {% endif %}
+                <figure class="mb-4"><img class="img-fluid rounded" src="{{ single_blog.display_image_url }}" alt="{{ single_blog.title }}" style="width: 100%; max-height: 420px; object-fit: cover;" /></figure>
                 <!-- Post content-->
                 <section class="mb-5">
                     <p class="fs-5 mb-4">{{ single_blog.short_description }}</p>

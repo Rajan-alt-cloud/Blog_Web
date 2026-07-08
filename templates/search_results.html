@@ -9,6 +9,7 @@
             <div class="col-md-8">
                 {% for post in posts %}
                     <div class="card mb-3 border-0">
+                        <img src="{{ post.display_image_url }}" alt="{{ post.title }}" class="card-img-top" style="height: 220px; object-fit: cover;">
                         <div class="card-body">
                             <h3><a href="{% url 'blogs' post.slug %}" class="text-dark">{{ post.title }}</a></h3>
                             <small class="text-muted">{{ post.created_at|date:"M d, Y" }} | {{ post.author }}</small>

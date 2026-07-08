@@ -18,11 +18,7 @@ def home(request):
     )
     featured_ids = list(featured_posts.values_list("id", flat=True))
     featured_post = featured_posts.first()
-    hero_image_url = static("images/wrestlemania-vegas.jpg")
-    if featured_post and featured_post.featured_image:
-        image_field = featured_post.featured_image
-        if image_field.storage.exists(image_field.name):
-            hero_image_url = image_field.url
+    hero_image_url = featured_post.display_image_url if featured_post else static("images/wrestlemania-vegas.jpg")
     posts = (
         Blog.objects.filter(status=1)
         .select_related("category", "author")

@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils.text import slugify
+from django.templatetags.static import static
 
 
 class Category(models.Model):
@@ -42,6 +43,17 @@ class Blog(models.Model):
 
         self.slug = slug
         super().save(*args, **kwargs)
+
+    @property
+    def display_image_url(self):
+        if self.featured_image:
+            try:
+                if self.featured_image.storage.exists(self.featured_image.name):
+                    return self.featured_image.url
+            except (OSError, ValueError):
+                pass
+
+        return static('images/wrestlemania-vegas.jpg')
 
 
     def __str__(self):

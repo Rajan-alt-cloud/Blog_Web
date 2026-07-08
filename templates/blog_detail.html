@@ -10,9 +10,7 @@
         <a href="{% url 'category_blogs' post.category.id %}">{{ post.category.category_name }}</a>
       </p>
       
-      {% if post.featured_image %}
-        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="img-fluid mb-3">
-      {% endif %}
+      <img src="{{ post.display_image_url }}" alt="{{ post.title }}" class="img-fluid mb-3" style="max-height: 420px; width: 100%; object-fit: cover;">
       
       <p>{{ post.short_description }}</p>
       <div class="blog-body">
